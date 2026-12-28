@@ -58,7 +58,18 @@ function formToggle(id){document.getElementById(id).classList.toggle('hidden')}
 function saveItem(e,k){e.preventDefault();let o=Object.fromEntries(new FormData(e.target));o.id=Date.now();db[k].unshift(o);persist(k);e.target.reset();e.target.classList.add('hidden')}
 function del(k,id){if(confirm('Excluir este registro?')){db[k]=db[k].filter(x=>x.id!==id);persist(k)}}
 function status(k,id,s){let o=db[k].find(x=>x.id===id);if(o){o.status=s;persist(k)}}
-function table(k,fields){if(!db[k].length)return '<div class="empty">Nenhum registro ainda. Use “＋ Novo” para começar.</div>';return '<div class="tablewrap"><table><thead><tr>'+fields.map(f=>'<th>'+f[1]+'</th>').join('')+'<th>Situação</th><th></th></tr></thead><tbody>'+db[k].map(o=>'<tr>'+fields.map(f=>'<td>'+(o[f[0]]||'—')+'</td>').join('')+'<td><span class="tag">'+(o.status||'Registrado')+'</span></td><td><div class="actions">'+(k==='acoes'?'<button class="btn small" onclick="status(\\''+k+'\\','+o.id+',\\'Concluída\\')">Concluir</button>':'')+'<button class="btn small" onclick="del(\\''+k+'\\','+o.id+')">Excluir</button></div></td></tr>').join('')+'</tbody></table></div>'}
+function removeRecord(k,id){if(confirm('Excluir este registro?')){db[k]=db[k].filter(x=>x.id!==id);persist(k)}}
+function markDone(id){let o=db.acoes.find(x=>x.id===id);if(o){o.status='Concluída';persist('acoes')}}
+function table(k,fields){
+ if(!db[k].length)return '<div class="empty">Nenhum registro ainda. Use “＋ Novo” para começar.</div>';
+ const rows=db[k].map(o=>{
+  const cells=fields.map(f=>'<td>'+(o[f[0]]||'—')+'</td>').join('');
+  const done=k==='acoes'?'<button class="btn small" type="button" onclick="markDone('+o.id+')">Concluir</button>':'';
+  const remove='<button class="btn small" type="button" onclick="removeRecord(\''+k+'\','+o.id+')">Excluir</button>';
+  return '<tr>'+cells+'<td><span class="tag">'+(o.status||'Registrado')+'</span></td><td><div class="actions">'+done+remove+'</div></td></tr>';
+ }).join('');
+ return '<div class="tablewrap"><table><thead><tr>'+fields.map(f=>'<th>'+f[1]+'</th>').join('')+'<th>Situação</th><th>Ações</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
 function render(){document.getElementById('listaEquipe').innerHTML=table('equipe',[['nome','Nome'],['setor','Setor'],['cargo','Cargo'],['data','Admissão']]);document.getElementById('listaCandidatos').innerHTML=table('candidatos',[['nome','Nome'],['cargo','Vaga'],['contato','Contato'],['data','Entrevista']]);document.getElementById('listaTreinamentos').innerHTML=table('treinamentos',[['nome','Tema'],['setor','Público'],['responsavel','Responsável'],['data','Data']]);document.getElementById('listaFeedbacks').innerHTML=table('feedbacks',[['nome','Colaborador'],['responsavel','Avaliador'],['data','Data'],['status','Tipo']]);document.getElementById('listaPlanejamento').innerHTML=table('planejamento',[['tipo','Tipo'],['nome','Pessoa / setor'],['data','Início'],['datafim','Fim'],['responsavel','Responsável']]);document.getElementById('listaAcoes').innerHTML=table('acoes',[['nome','Ação'],['responsavel','Responsável'],['data','Prazo'],['origem','Origem']]);document.getElementById('mEquipe').textContent=db.equipe.filter(x=>x.status!=='Desligado').length;document.getElementById('mCandidatos').textContent=db.candidatos.filter(x=>!['Aprovado','Reprovado'].includes(x.status)).length;document.getElementById('mTreinos').textContent=db.treinamentos.filter(x=>x.status==='Programado').length;document.getElementById('mAcoes').textContent=db.acoes.filter(x=>x.status!=='Concluída').length;let a=db.acoes.filter(x=>x.status!=='Concluída').slice(0,5);document.getElementById('resumoAcoes').innerHTML=a.length?'<ul>'+a.map(x=>'<li><b>'+x.nome+'</b> — '+x.responsavel+' · prazo '+(x.data||'não definido')+'</li>').join('')+'</ul>':'<div class="empty">Nenhuma pendência em aberto.</div>'}
 render();
 </script>
