@@ -34,7 +34,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <main>
 <div class="intro"><h1>Gestão de Pessoas</h1><div class="muted">Um painel simples para acompanhar equipe, candidatos, treinamentos, feedbacks e ações.</div></div>
 <nav id="nav">
-<button class="active" data-page="inicio">Visão geral</button><button data-page="equipe">Equipe</button><button data-page="candidatos">Candidatos</button><button data-page="treinamentos">Treinamentos</button><button data-page="feedbacks">Avaliações & feedback</button><button data-page="planejamento">Escalas & planejamento</button><button data-page="acoes">Ações & pendências</button>
+<button class="active" type="button" onclick="go('inicio')">Visão geral</button><button type="button" onclick="go('equipe')">Equipe</button><button type="button" onclick="go('candidatos')">Candidatos</button><button type="button" onclick="go('treinamentos')">Treinamentos</button><button type="button" onclick="go('feedbacks')">Avaliações & feedback</button><button type="button" onclick="go('planejamento')">Escalas & planejamento</button><button type="button" onclick="go('acoes')">Ações & pendências</button>
 </nav>
 <section id="inicio" class="page">
 <div class="cards"><div class="card"><div class="metric" id="mEquipe">0</div><div class="metric-label">Colaboradores cadastrados</div></div><div class="card"><div class="metric" id="mCandidatos">0</div><div class="metric-label">Candidatos em acompanhamento</div></div><div class="card"><div class="metric" id="mTreinos">0</div><div class="metric-label">Treinamentos programados</div></div><div class="card"><div class="metric" id="mAcoes">0</div><div class="metric-label">Ações pendentes</div></div></div>
