@@ -53,7 +53,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <script>
 const keys=["equipe","candidatos","treinamentos","feedbacks","planejamento","acoes","funcoes"],db={};
 function readSafe(k){try{let v=JSON.parse(localStorage.getItem("cabidela_"+k)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
-keys.forEach(k=>db[k]=readSafe(k));
+keys.forEach(k=>db[k]=readSafe(k));\n// Remove registros de equipe sem nome, resíduos de cadastros incompletos antigos.\ndb.equipe=db.equipe.filter(x=>String(x.nome||"").trim().length>0);try{localStorage.setItem("cabidela_equipe",JSON.stringify(db.equipe))}catch(e){}
 function persist(k){try{localStorage.setItem("cabidela_"+k,JSON.stringify(db[k]));render();preencherColaboradores();renderEvolucao()}catch(e){alert("Não foi possível salvar. Verifique o espaço disponível no navegador.")}}
 function go(p){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));let t=document.getElementById(p);if(t)t.classList.remove("hidden");document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p||x.dataset.go===p));window.scrollTo(0,0)}
 function formToggle(id){let f=document.getElementById(id);if(f)f.classList.toggle("hidden")}
