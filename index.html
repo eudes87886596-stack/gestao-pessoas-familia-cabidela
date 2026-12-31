@@ -54,6 +54,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 const keys=["equipe","candidatos","treinamentos","feedbacks","planejamento","acoes","funcoes"],db={};
 function readSafe(k){try{let v=JSON.parse(localStorage.getItem("cabidela_"+k)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
 keys.forEach(k=>db[k]=readSafe(k));
+// Limpeza solicitada dos colaboradores de teste, com backup local e execução única por navegador.
+if(!localStorage.getItem("cabidela_limpeza_equipe_20261230_v1")){
+ try{localStorage.setItem("cabidela_equipe_backup_limpeza_20261230",JSON.stringify(db.equipe));}catch(e){}
+ db.equipe=[];
+ try{localStorage.setItem("cabidela_equipe","[]");localStorage.setItem("cabidela_limpeza_equipe_20261230_v1","1");}catch(e){}
+}
+
 // Limpeza segura de registros incompletos: salva cópia de segurança antes de remover linhas sem nome ou cargo.
 const equipeIncompleta=db.equipe.filter(x=>!String(x.nome||"").trim()||!String(x.cargo||"").trim());
 if(equipeIncompleta.length){try{localStorage.setItem("cabidela_equipe_backup_incompletos_"+Date.now(),JSON.stringify(equipeIncompleta));}catch(e){}db.equipe=db.equipe.filter(x=>String(x.nome||"").trim()&&String(x.cargo||"").trim());try{localStorage.setItem("cabidela_equipe",JSON.stringify(db.equipe));}catch(e){}}
