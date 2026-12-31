@@ -61,6 +61,8 @@ if(!localStorage.getItem("cabidela_limpeza_equipe_20261230_v1")){
  try{localStorage.setItem("cabidela_equipe","[]");localStorage.setItem("cabidela_limpeza_equipe_20261230_v1","1");}catch(e){}
 }
 
+// Restaura cadastro anterior se a limpeza deixou a equipe vazia e existe backup neste navegador.
+if(!db.equipe.length){try{const backup=JSON.parse(localStorage.getItem("cabidela_equipe_backup_limpeza_20261230")||"[]");if(Array.isArray(backup)&&backup.length){db.equipe=backup;localStorage.setItem("cabidela_equipe",JSON.stringify(db.equipe));}}catch(e){}}
 // Limpeza segura de registros incompletos: salva cópia de segurança antes de remover linhas sem nome ou cargo.
 const equipeIncompleta=db.equipe.filter(x=>!String(x.nome||"").trim()||!String(x.cargo||"").trim());
 if(equipeIncompleta.length){try{localStorage.setItem("cabidela_equipe_backup_incompletos_"+Date.now(),JSON.stringify(equipeIncompleta));}catch(e){}db.equipe=db.equipe.filter(x=>String(x.nome||"").trim()&&String(x.cargo||"").trim());try{localStorage.setItem("cabidela_equipe",JSON.stringify(db.equipe));}catch(e){}}
