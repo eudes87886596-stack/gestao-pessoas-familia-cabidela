@@ -132,7 +132,7 @@ function editarCandidato(id){
  const c=db.candidatos.find(x=>String(x.id)===String(id));if(!c)return;
  const form=document.getElementById("formCandidatos");form.reset();
  Object.keys(c).forEach(k=>{if(form.elements[k])form.elements[k].value=c[k]});
- window.editandoCandidatoId=c.id;form.classList.remove("hidden");ajustarCamposExperiencia();verificarHistoricoCandidato();
+ window.editandoCandidatoId=c.id;form.classList.remove("hidden");if(c.setorPretendido){document.getElementById("setorCandidato").value=c.setorPretendido;document.getElementById("setorCandidato").dispatchEvent(new Event("change"));document.getElementById("areaCandidato").value=c.areaPretendida||"";}ajustarCamposExperiencia();verificarHistoricoCandidato();
  document.getElementById("fichaCandidato").classList.add("hidden");
  form.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -156,7 +156,7 @@ function promoverCandidatoParaEquipe(id){
  f.elements.nome.value=c.nome||"";f.elements.cargo.value=c.cargo||"";
  f.elements.setor.value=c.setorPretendido||"";f.elements.area.value=c.areaPretendida||"";
  f.elements.obs.value=[c.objetivoFuncao,c.responsabilidadesFuncao,c.rotinaFuncao,c.indicadoresFuncao].filter(Boolean).join("\\n\\n");
- formToggle("formEquipe");go("equipe");f.scrollIntoView({behavior:"smooth",block:"start"});
+ f.classList.remove("hidden");go("equipe");f.scrollIntoView({behavior:"smooth",block:"start"});
  alert("Dados do candidato aprovados foram preparados no cadastro da equipe. Confira as informações e complete a data de admissão antes de salvar.");
 }
 function renderTabelaCandidatos(){
